@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "currency_converter", "currency_converter\currency_converter.csproj", "{F33D8C06-E897-411B-B811-3780D1FDFA6D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F33D8C06-E897-411B-B811-3780D1FDFA6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F33D8C06-E897-411B-B811-3780D1FDFA6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F33D8C06-E897-411B-B811-3780D1FDFA6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F33D8C06-E897-411B-B811-3780D1FDFA6D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0C3B47AF-1E3D-4A2D-97C2-6435BC87297A}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             xmlns:converters="clr-namespace:currency_converter.Converters"
+             x:Class="currency_converter.MainPage"
+             Title="Конвертор валют о боже как он мне надоел">
+
+    <ContentPage.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+        <converters:StringIsNotNullOrEmptyConverter x:Key="StringIsNotNullOrEmptyConverter" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Конвертация валют прямо на мою карту" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"
+                   TextColor="Blue" />
+
+            <Label Text="Дата курсов:" FontSize="16" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                <DatePicker Grid.Column="0" 
+                           Date="{Binding SelectedDate}"
+                           Format="dd.MM.yyyy"
+                           MaximumDate="{x:Static sys:DateTime.Today}"
+                           HorizontalOptions="Fill"
+                           FontSize="16" />
+
+                <Button Grid.Column="1"
+                        Text="Обновить (думаешь надо?)"
+                        Command="{Binding LoadRatesCommand}"
+                        Padding="10,0"
+                        FontSize="14"
+                        VerticalOptions="Center" 
+                        Rotation="2"/>
+            </Grid>
+
+            <Label Text="{Binding ActualDateInfo}"
+                   FontSize="12"
+                   TextColor="Gray"
+                   IsVisible="{Binding ActualDateInfo, Converter={StaticResource StringIsNotNullOrEmptyConverter}}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,-5,0,5" />
+
+            <Frame BackgroundColor="LightGray" 
+                   Padding="10" 
+                   CornerRadius="5"
+                   IsVisible="{Binding Result, Converter={StaticResource StringIsNotNullOrEmptyConverter}}">
+                <Label Text="{Binding Result}"
+                       FontSize="14"
+                       TextColor="Black"
+                       HorizontalTextAlignment="Center" />
+            </Frame>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="Blue"
+                               HeightRequest="50"
+                               WidthRequest="50"
+                               HorizontalOptions="Center" />
+
+            <Label Text="Из валюты:" FontSize="16" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding Currencies}"
+                    SelectedItem="{Binding FromCurrency}"
+                    ItemDisplayBinding="{Binding Display}"
+                    Title="Выберите лавэ"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"
+                    FontSize="16"
+                    HorizontalOptions="Fill" />
+
+            <Label Text="В валюту:" FontSize="16" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding Currencies}"
+                    SelectedItem="{Binding ToCurrency}"
+                    ItemDisplayBinding="{Binding Display}"
+                    Title="Выберите капусту"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"
+                    FontSize="16"
+                    HorizontalOptions="Fill" />
+
+            <Label Text="Сумма:" FontSize="16" FontAttributes="Bold" />
+            <Entry Text="{Binding Amount}"
+                   Placeholder="Введите сколько у вас денег на карте"
+                   Keyboard="Numeric"
+                   FontSize="16"
+                   IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"
+                   HorizontalOptions="Fill" 
+                   Rotation="2" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10">
+
+
+                <Button Grid.Column="1"
+                        Command="{Binding SwapCommand}"
+                        Text="⇄ Обменять"
+                        BackgroundColor="LightBlue"
+                        TextColor="DarkBlue"
+                        FontSize="16"
+                        CornerRadius="5"
+                        HeightRequest="50"
+                        IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}" 
+                        Rotation="5" />
+            </Grid>
+
+            <Frame BorderColor="Blue" 
+                   CornerRadius="10" 
+                   Padding="20"
+                   BackgroundColor="LightCyan"
+                   Margin="0,10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Результат:" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="DarkBlue" />
+
+                    <Label Text="{Binding Result}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="Blue"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
